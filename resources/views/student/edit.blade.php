@@ -1,60 +1,12 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
-
+<x-layouts.app title="Edit Student">
     <h1>Edit Student</h1>
 
-    <form action="/student/{{ $student->id }}" method="POST">
-
+    <form action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
+        <x-students.form :student="$student" />
 
-        <div>
-            <label>Name</label>
-            <input type="text" name="name" value="{{ $student->name }}">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Email</label>
-            <input type="email" name="email" value="{{ $student->email }}">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Phone</label>
-            <input type="text" name="phone" value="{{ $student->phone }}">
-        </div>
-
-        <br>
-
-        <div>
-            <label>Address</label>
-            <textarea name="address">{{ $student->address }}</textarea>
-        </div>
-
-        <br>
-
-        <div>
-            <label>Date of Birth</label>
-            <input type="date" name="date_of_birth" value="{{ $student->date_of_birth }}">
-        </div>
-
-        <br>
-
-        <button type="submit">Update Student</button>
-
+        <button type="submit" class="btn">Update Student</button>
+        <a href="{{ route('students.show', $student) }}">Cancel</a>
     </form>
-
-    <br>
-
-    <a href="/students">Back to Students</a>
-
-</body>
-</html>
+</x-layouts.app>
