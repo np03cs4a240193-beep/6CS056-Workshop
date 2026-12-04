@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * A user has many courses.
+     */
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
 }
